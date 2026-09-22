@@ -188,3 +188,109 @@ window.audioRecorder = (() => {
         }
     };
 })();
+
+window.senangVersionChecker = (() => {
+    const STORAGE_KEY = 'senang_web_version';
+    const DEFAULT_JSON_URL = 'https://raw.githubusercontent.com/EBI-Softwares/appsVersion/main/SenangMemberApp.json';
+
+    const compareVersions = (v1, v2) => {
+        if (!v1 || !v2) return 0;
+        const p1 = String(v1).trim().split('.');
+        const p2 = String(v2).trim().split('.');
+        const maxLen = Math.max(p1.length, p2.length);
+        for (let i = 0; i < maxLen; i++) {
+            const num1 = i < p1.length && !isNaN(parseInt(p1[i], 10)) ? parseInt(p1[i], 10) : 0;
+            const num2 = i < p2.length && !isNaN(parseInt(p2[i], 10)) ? parseInt(p2[i], 10) : 0;
+            if (num1 !== num2) {
+                return num1 > num2 ? 1 : -1;
+            }
+        }
+        return 0;
+    };
+
+    const clearBrowserCache = async () => {
+        console.log('[VersionChecker] Clearing browser cache...');
+        if (typeof window !== 'undefined' && 'caches' in window) {
+            try {
+                const keys = await window.caches.keys();
+                await Promise.all(keys.map(key => window.caches.delete(key)));
+                console.log('[VersionChecker] Cleared CacheStorage keys:', keys);
+            } catch (err) {
+                console.warn('[VersionChecker] Error clearing CacheStorage:', err);
+            }
+        }
+
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+            try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(registrations.map(reg => reg.unregister()));
+                console.log('[VersionChecker] Unregistered Service Workers count:', registrations.length);
+            } catch (err) {
+                console.warn('[VersionChecker] Error unregistering service workers:', err);
+            }
+        }
+    };
+
+    const clearCacheAndReload = async (newVersion) => {
+        try {
+            await clearBrowserCache();
+
+            if (newVersion) {
+                localStorage.setItem(STORAGE_KEY, String(newVersion).trim());
+            }
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('_v', newVersion || Date.now().toString());
+            url.searchParams.set('_t', Date.now().toString());
+            console.log('[VersionChecker] Reloading to apply update:', url.toString());
+            window.location.replace(url.toString());
+        } catch (err) {
+            console.error('[VersionChecker] Failed during clearCacheAndReload:', err);
+            window.location.reload();
+        }
+    };
+
+    const checkOnStartup = async (jsonUrl) => {
+        try {
+            if (typeof window === 'undefined' || !window.localStorage) return;
+
+            const url = (jsonUrl || DEFAULT_JSON_URL) + `?t=${Date.now()}`;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+            const response = await fetch(url, {
+                cache: 'no-store',
+                headers: { 'Cache-Control': 'no-cache' },
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) return;
+
+            const data = await response.json();
+            const latestWebVersion = data && data.web_latest_version ? String(data.web_latest_version).trim() : '';
+            if (!latestWebVersion) return;
+
+            const storedVersion = localStorage.getItem(STORAGE_KEY);
+            console.log(`[VersionChecker] Stored: ${storedVersion}, Latest: ${latestWebVersion}`);
+
+            if (!storedVersion) {
+                localStorage.setItem(STORAGE_KEY, latestWebVersion);
+            } else if (compareVersions(latestWebVersion, storedVersion) > 0) {
+                console.log(`[VersionChecker] Newer web version available: ${latestWebVersion} (cached: ${storedVersion}). Clearing cache...`);
+                await clearCacheAndReload(latestWebVersion);
+            }
+        } catch (err) {
+            console.warn('[VersionChecker] Check on startup failed:', err);
+        }
+    };
+
+    return {
+        compareVersions,
+        clearBrowserCache,
+        clearCacheAndReload,
+        checkOnStartup,
+        getStoredVersion: () => localStorage.getItem(STORAGE_KEY)
+    };
+})();
+

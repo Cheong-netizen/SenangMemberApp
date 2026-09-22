@@ -2,6 +2,7 @@
 @using SenangMemberApp.Shared.Services.IService
 @inject IAppVersionService AppVersionService
 @inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
 @implements IDisposable
 
 <UpdateNotificationDialog IsOpen="@showUpdateDialog"
@@ -133,6 +134,10 @@
                 {
                     latestVersion = versionInfo.ios_latest_version;
                 }
+                else if (string.Equals(platform, "Web", StringComparison.OrdinalIgnoreCase))
+                {
+                    latestVersion = versionInfo.web_latest_version;
+                }
                 else
                 {
                     latestVersion = versionInfo.android_latest_version;
@@ -172,6 +177,23 @@
 
     private async Task OnUpdateNow()
     {
+        var platform = AppVersionService.GetPlatform();
+        if (string.Equals(platform, "Web", StringComparison.OrdinalIgnoreCase))
+        {
+            showUpdateDialog = false;
+            await InvokeAsync(StateHasChanged);
+            try
+            {
+                await JSRuntime.InvokeVoidAsync("senangVersionChecker.clearCacheAndReload", latestVersion);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error clearing cache: {ex.Message}");
+                Nav.NavigateTo(Nav.Uri, forceLoad: true);
+            }
+            return;
+        }
+
         if (!string.IsNullOrEmpty(updateUrl))
         {
             _navigatedToStore = true;

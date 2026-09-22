@@ -14,6 +14,8 @@ namespace SenangMemberApp.Shared.Services.ConcreteService
         private readonly string _platform;
         private readonly string _currentVersion;
         private AppVersionInfo? _cachedVersionInfo;
+        private DateTime _lastFetchTime = DateTime.MinValue;
+        private readonly TimeSpan _cacheDuration = TimeSpan.FromMinutes(1);
 
         public AppVersionService(HttpClient httpClient, string platform, string version)
         {
@@ -28,21 +30,24 @@ namespace SenangMemberApp.Shared.Services.ConcreteService
         {
             try
             {
-                // Return cached version if available
-                if (_cachedVersionInfo != null)
+                // Return cached version if still within cache duration
+                if (_cachedVersionInfo != null && (DateTime.UtcNow - _lastFetchTime) < _cacheDuration)
                 {
                     System.Diagnostics.Debug.WriteLine("=== Returning cached version info ===");
                     return _cachedVersionInfo;
                 }
 
-                System.Diagnostics.Debug.WriteLine($"=== Fetching from: {_versionCheckUrl} ===");
-                var response = await _httpClient.GetAsync(_versionCheckUrl);
+                var timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                var fetchUrl = $"{_versionCheckUrl}?t={timestamp}";
+                System.Diagnostics.Debug.WriteLine($"=== Fetching from: {fetchUrl} ===");
+                var response = await _httpClient.GetAsync(fetchUrl);
 
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
                     System.Diagnostics.Debug.WriteLine($"=== Response received: {content} ===");
                     _cachedVersionInfo = await response.Content.ReadFromJsonAsync<AppVersionInfo>();
+                    _lastFetchTime = DateTime.UtcNow;
                     return _cachedVersionInfo;
                 }
                 System.Diagnostics.Debug.WriteLine($"=== Response Status: {response.StatusCode} ===");
@@ -100,6 +105,8 @@ namespace SenangMemberApp.Shared.Services.ConcreteService
                     return !string.IsNullOrEmpty(versionInfo?.android_update_url) ? versionInfo.android_update_url : "https://play.google.com/store/apps/details?id=com.ebi.senangmemberapp";
                 else if (string.Equals(_platform, "iOS", StringComparison.OrdinalIgnoreCase))
                     return !string.IsNullOrEmpty(versionInfo?.ios_update_url) ? versionInfo.ios_update_url : "https://apps.apple.com/my/app/senang-app/id6791389839";
+                else if (string.Equals(_platform, "Web", StringComparison.OrdinalIgnoreCase))
+                    return !string.IsNullOrEmpty(versionInfo?.web_update_url) ? versionInfo.web_update_url : string.Empty;
                 else
                     return string.Empty;
             }
@@ -154,6 +161,8 @@ namespace SenangMemberApp.Shared.Services.ConcreteService
                 return versionInfo.android_latest_version;
             else if (string.Equals(_platform, "iOS", StringComparison.OrdinalIgnoreCase))
                 return versionInfo.ios_latest_version;
+            else if (string.Equals(_platform, "Web", StringComparison.OrdinalIgnoreCase))
+                return versionInfo.web_latest_version;
             else
                 return string.Empty;
         }

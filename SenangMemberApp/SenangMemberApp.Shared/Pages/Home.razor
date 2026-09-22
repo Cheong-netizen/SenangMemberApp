@@ -6,14 +6,14 @@
 @inject IStringLocalizer<Home> Loc
 
 <div class="page-wrapper">
-    <div @onclick="navSelectCompany" class="top-company-selector" style="cursor: pointer;">
+    <div @onclick="navSelectCompany" class="top-company-selector" style="cursor: pointer; white-space: nowrap; overflow: hidden;">
         <i class="fa-solid fa-angle-left back-icon"></i>
         <span class="company-name-top">@(string.IsNullOrEmpty(currentShopId) || currentShopId == "0" || currentShopName == "Select Shop" || currentShopName == "All Shops" ? Loc["SelectAShop"] : currentShopName)</span>
     </div>
     <div class="header">
         <div class="welcome-header">
             
-            <h1 class="welcome-text">@Loc["WelcomeBack"]</h1>
+            <h1 style="max-width: 60px; text-overflow: ellipsis" class="welcome-text">@Loc["WelcomeBack"]</h1>
             <span class="welcome-name">
                 @if (userProfileData != null && userProfileData.AccountName != null)
                 {

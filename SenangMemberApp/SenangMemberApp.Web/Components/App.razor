@@ -21,6 +21,11 @@
     <ReconnectModal />
     <script src="@Assets["_content/SenangMemberApp.Shared/app.js"]"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script>
+        if (window.senangVersionChecker && typeof window.senangVersionChecker.checkOnStartup === 'function') {
+            window.senangVersionChecker.checkOnStartup();
+        }
+    </script>
 </body>
 
 </html>

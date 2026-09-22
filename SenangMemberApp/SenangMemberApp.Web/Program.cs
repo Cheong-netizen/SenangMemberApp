@@ -54,7 +54,8 @@ builder.Services.AddScoped<IUrlLauncher, WebUrlLauncher>();
 builder.Services.AddScoped<IAppVersionService>(sp =>
 {
     var httpClient = sp.GetRequiredService<HttpClient>();
-    return new AppVersionService(httpClient, "Web", "1.1");
+    var version = builder.Configuration["AppVersion"] ?? "1.0";
+    return new AppVersionService(httpClient, "Web", version);
 });
 builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthenticationStateProvider>();
 builder.Services.AddScoped<LanguageService>();
@@ -146,5 +147,17 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AddAdditionalAssemblies(
         typeof(SenangMemberApp.Shared._Imports).Assembly);
+
+app.MapGet("/api/app-version", async (IAppVersionService versionService) =>
+{
+    var versionInfo = await versionService.GetLatestVersionInfoAsync();
+    return Results.Ok(new
+    {
+        platform = versionService.GetPlatform(),
+        currentVersion = versionService.GetCurrentVersion(),
+        latestVersion = versionInfo?.web_latest_version ?? string.Empty,
+        isUpdateAvailable = await versionService.IsUpdateAvailableAsync()
+    });
+});
 
 app.Run();
