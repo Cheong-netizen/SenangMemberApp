@@ -34,7 +34,10 @@
                 <div class="notification-card">
 
                     <div class="message-avatar">
-                        <img style="width: 100%; max-width: 500px;" src="@msg.HeaderImageFileName" />
+                        <img style="width: 100%; max-width: 500px;" 
+                             src="@(string.IsNullOrWhiteSpace(msg.HeaderImageFileName) ? "_content/SenangMemberApp.Shared/Images/store_placeholder.png" : msg.HeaderImageFileName)" 
+                             onerror="this.onerror=null;this.src='_content/SenangMemberApp.Shared/Images/store_placeholder.png';" 
+                             alt="@msg.MessageHeader" />
                     </div>
 
                     <div class="message-content">

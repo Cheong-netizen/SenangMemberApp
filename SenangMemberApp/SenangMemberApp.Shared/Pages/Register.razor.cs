@@ -2,9 +2,7 @@ using SenangMemberApp.Shared.ApiClient;
 using Microsoft.AspNetCore.Components;
 using System;
 using System.ComponentModel.DataAnnotations;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
+using SenangMemberApp.Shared.Services;
 using System.Threading.Tasks;
 
 namespace SenangMemberApp.Shared.Pages
@@ -12,7 +10,7 @@ namespace SenangMemberApp.Shared.Pages
     public partial class Register : IDisposable
     {
         [Inject]
-        private HttpClient HttpClient { get; set; } = default!;
+        private IMemberVerificationService VerificationService { get; set; } = default!;
 
         [Inject]
         private CompanyAC companyAC { get; set; } = default!;
@@ -37,14 +35,14 @@ namespace SenangMemberApp.Shared.Pages
             StateHasChanged();
         }
         private string inputOtpCode = "";
-        private string generatedOtpCode = "";
+        private string verificationChallengeId = "";
+        private bool isPhoneVerified;
         private string errorMessage = "";
         private string successMessage = "";
         private int resendCountdown = 0;
         private bool isCooldownActive => resendCountdown > 0;
         private System.Threading.CancellationTokenSource? _countdownCts;
 
-        private const string GreenApiUrl = "https://7105.api.greenapi.com/waInstance7105472363/sendMessage/5a7db8f511c24d7abbefd0e2cec36ba50c07b35615fe44c19d";
 
         private async Task StartResendCountdown(int seconds = 10)
         {
@@ -72,6 +70,7 @@ namespace SenangMemberApp.Shared.Pages
 
         private async Task HandleSendVerificationCode()
         {
+            if (isLoading || isCooldownActive) return;
             errorMessage = "";
             successMessage = "";
 
@@ -85,46 +84,19 @@ namespace SenangMemberApp.Shared.Pages
 
             try
             {
-                // Generate 6-digit random code
-                Random random = new Random();
-                generatedOtpCode = random.Next(100000, 999999).ToString();
-
-                // Format chatId: e.g. 60183208832@c.us
-                string cleanedPhone = registerRequest.Phone.Replace("+", "").Replace(" ", "").Replace("-", "").Trim();
-                if (!cleanedPhone.EndsWith("@c.us"))
-                {
-                    cleanedPhone = $"{cleanedPhone}@c.us";
-                }
-
-                var payload = new
-                {
-                    chatId = cleanedPhone,
-                    message = $"Your SenangMember registration verification code is: {generatedOtpCode}",
-                    typingTime = 1000
-                };
-
-                var jsonPayload = JsonSerializer.Serialize(payload);
-                var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
-
-                var response = await HttpClient.PostAsync(GreenApiUrl, content);
-                var responseText = await response.Content.ReadAsStringAsync();
-
-                System.Diagnostics.Debug.WriteLine($"[GreenAPI WhatsApp] Status: {response.StatusCode}, Response: {responseText}");
-
-                if (response.IsSuccessStatusCode)
-                {
-                    isCodeSent = true;
-                    successMessage = $"A 6-digit verification code has been sent to your WhatsApp ({registerRequest.Phone}).";
-                    _ = StartResendCountdown(10);
-                }
-                else
-                {
-                    errorMessage = $"Failed to send WhatsApp message: {responseText}";
-                }
+                var challenge = await VerificationService.RequestCodeAsync(registerRequest.Phone, "registration");
+                verificationChallengeId = challenge.ChallengeId;
+                isPhoneVerified = false;
+                isCodeSent = true;
+                successMessage = $"A 6-digit verification code has been sent to your WhatsApp ({registerRequest.Phone}).";
+                _ = StartResendCountdown(challenge.ResendAfterSeconds);
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or MemberVerificationException)
             {
-                System.Diagnostics.Debug.WriteLine($"[GreenAPI Exception] {ex.Message}");
+                errorMessage = ex.Message;
+            }
+            catch (Exception)
+            {
                 errorMessage = "Failed to send WhatsApp verification code. Please try again.";
             }
             finally
@@ -155,10 +127,25 @@ namespace SenangMemberApp.Shared.Pages
                 return;
             }
 
-            if (inputOtpCode.Trim() != generatedOtpCode)
+            if (isLoading) return;
+            isLoading = true;
+            try
             {
-                errorMessage = "Incorrect verification code. Please check and try again.";
+                if (!isPhoneVerified && !await VerificationService.VerifyCodeAsync(verificationChallengeId, inputOtpCode.Trim()))
+                {
+                    errorMessage = "Incorrect or expired verification code. Please request a new code if needed.";
+                    return;
+                }
+                isPhoneVerified = true;
+            }
+            catch (Exception)
+            {
+                errorMessage = "Unable to verify the code. Please try again later.";
                 return;
+            }
+            finally
+            {
+                isLoading = false;
             }
 
             isLoading = true;
@@ -218,6 +205,8 @@ namespace SenangMemberApp.Shared.Pages
         private void ChangeDetails()
         {
             isCodeSent = false;
+            verificationChallengeId = "";
+            isPhoneVerified = false;
             inputOtpCode = "";
             errorMessage = "";
             successMessage = "";

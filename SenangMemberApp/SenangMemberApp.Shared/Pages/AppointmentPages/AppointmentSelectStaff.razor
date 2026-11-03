@@ -78,7 +78,7 @@
                 var staffName = !string.IsNullOrWhiteSpace(staff.accountName) ? staff.accountName : staff.salesPersonCode;
                 <div @onclick='() => selectStaff(staffId, staffName)' class="staff-card @(selectedStaffId == staffId ? "selected" : "")">
                     <div class="image-wrapper">
-                        <img src="@(GetStaffImageUrl(staff.imagePath))" alt="Staff Image" />
+                        <img src="@(GetStaffImageUrl(staff.imagePath))" onerror="this.onerror=null;this.src='_content/SenangMemberApp.Shared/Images/store_placeholder.png';" alt="Staff Image" />
                     </div>
                     <div class="card-content">
                         <span>@staffName</span>

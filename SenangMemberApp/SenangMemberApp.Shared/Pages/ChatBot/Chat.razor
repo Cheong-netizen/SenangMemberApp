@@ -375,8 +375,17 @@
         // Keep the chatbot's booking and modification summaries readable even
         // when a transport has flattened their line breaks. This mirrors the
         // current chatbot response layout for English, Malay, and Mandarin.
-        const string detailsHeading = @"(?:Booking details|Appointment details|预约详情|Butiran temu janji)";
-        const string detailLabel = @"(?:Appointment ID|Branch|Date|Time|Service|Staff|预约编号|分店|日期|时间|服务|员工|ID temu janji|Cawangan|Tarikh|Masa|Perkhidmatan|Staf)";
+        // Only booking-confirmation summaries use the additional heading and company labels.
+        // Other messages retain their existing formatting rules.
+        const string confirmationHeading = @"(?:Booking Summary|预约摘要|Ringkasan Tempahan)";
+        var isBookingConfirmation = System.Text.RegularExpressions.Regex.IsMatch(
+            text, $@"\*{confirmationHeading}\*", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var detailsHeading = isBookingConfirmation
+            ? confirmationHeading
+            : @"(?:Booking details|Appointment details|预约详情|Butiran temu janji)";
+        var detailLabel = isBookingConfirmation
+            ? @"(?:Company|Branch|Date|Time|Service|Staff|公司|分店|日期|时间|服务|员工|Syarikat|Cawangan|Tarikh|Masa|Perkhidmatan|Staf)"
+            : @"(?:Appointment ID|Branch|Date|Time|Service|Staff|预约编号|分店|日期|时间|服务|员工|ID temu janji|Cawangan|Tarikh|Masa|Perkhidmatan|Staf)";
 
         if (System.Text.RegularExpressions.Regex.IsMatch(
                 text,

@@ -37,6 +37,9 @@ bld/
 [Oo]ut/
 [Ll]og/
 [Ll]ogs/
+# Custom intermediate and output directories (from Directory.Build.props)
+SenangMemberApp/o/
+SenangMemberApp/b/
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/

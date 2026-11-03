@@ -6,9 +6,9 @@
 @inject IStringLocalizer<Home> Loc
 
 <div class="page-wrapper">
-    <div @onclick="navSelectCompany" class="top-company-selector" style="cursor: pointer; white-space: nowrap; overflow: hidden;">
+    <div @onclick="navSelectCompany" class="top-company-selector" title="@GetFullShopName()" style="cursor: pointer;">
         <i class="fa-solid fa-angle-left back-icon"></i>
-        <span class="company-name-top">@(string.IsNullOrEmpty(currentShopId) || currentShopId == "0" || currentShopName == "Select Shop" || currentShopName == "All Shops" ? Loc["SelectAShop"] : currentShopName)</span>
+        <span class="company-name-top">@GetDisplayShopName()</span>
     </div>
     <div class="header">
         <div class="welcome-header">
@@ -22,7 +22,7 @@
             </span>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span @onclick="OpenColorPicker" class="bg-white bell-icon theme-icon" title="Theme Color"><i class="fa-solid fa-palette"></i></span>
+            <span @onclick="OpenColorPicker" class="bg-white bell-icon theme-icon" title="@Loc["AppThemeColour"]"><i class="fa-solid fa-palette"></i></span>
             <span @onclick="navAnnouncement" class="bg-white bell-icon"><i class="fa-solid fa-bell"></i></span>
         </div>
     </div>

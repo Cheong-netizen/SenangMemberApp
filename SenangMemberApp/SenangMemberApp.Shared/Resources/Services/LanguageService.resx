@@ -1,0 +1,917 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+    Version 2.0
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="MalaysiaCountry" xml:space="preserve">
+    <value>Malaysia</value>
+  </data>
+  <data name="SingaporeCountry" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="PhoneNumberTitle" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="CLR" xml:space="preserve">
+    <value>CLR</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Update Available</value>
+  </data>
+  <data name="UpdateMessage" xml:space="preserve">
+    <value>A new version of the app is available. Please update to the latest version to continue.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Update Now</value>
+  </data>
+  <data name="AppThemeColour" xml:space="preserve">
+    <value>App Theme Colour</value>
+  </data>
+  <data name="ThemeColorMessage" xml:space="preserve">
+    <value>Choose your preferred color theme</value>
+  </data>
+  <data name="ThemeColorDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="ThemeColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ThemeColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ThemeColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="ThemeColorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="ThemeColorPurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="ThemeColorPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="ThemeColorTeal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="ThemeColorBrown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="ThemeColorSlate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Brown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="Slate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>Select Country</value>
+  </data>
+  <data name="SearchCountry" xml:space="preserve">
+    <value>Search country...</value>
+  </data>
+  <data name="ABW" xml:space="preserve">
+    <value>Aruba</value>
+  </data>
+  <data name="AFG" xml:space="preserve">
+    <value>Afghanistan</value>
+  </data>
+  <data name="AGO" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="AIA" xml:space="preserve">
+    <value>Anguilla</value>
+  </data>
+  <data name="ALA" xml:space="preserve">
+    <value>Aland Islands</value>
+  </data>
+  <data name="ALB" xml:space="preserve">
+    <value>Albania</value>
+  </data>
+  <data name="AND" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="ARE" xml:space="preserve">
+    <value>United Arab Emirates</value>
+  </data>
+  <data name="ARG" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="ARM" xml:space="preserve">
+    <value>Armenia</value>
+  </data>
+  <data name="ASM" xml:space="preserve">
+    <value>American Samoa</value>
+  </data>
+  <data name="ATA" xml:space="preserve">
+    <value>Antarctica</value>
+  </data>
+  <data name="ATF" xml:space="preserve">
+    <value>French Southern Territories</value>
+  </data>
+  <data name="ATG" xml:space="preserve">
+    <value>Antigua And Barbuda</value>
+  </data>
+  <data name="AUS" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="AUT" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="AZE" xml:space="preserve">
+    <value>Azerbaijan</value>
+  </data>
+  <data name="BDI" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="BEL" xml:space="preserve">
+    <value>Belgium</value>
+  </data>
+  <data name="BEN" xml:space="preserve">
+    <value>Benin</value>
+  </data>
+  <data name="BES" xml:space="preserve">
+    <value>Bonaire, Sint Eustatius And Saba</value>
+  </data>
+  <data name="BFA" xml:space="preserve">
+    <value>Burkina Faso</value>
+  </data>
+  <data name="BGD" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="BGR" xml:space="preserve">
+    <value>Bulgaria</value>
+  </data>
+  <data name="BHR" xml:space="preserve">
+    <value>Bahrain</value>
+  </data>
+  <data name="BHS" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="BIH" xml:space="preserve">
+    <value>Bosnia And Herzegovina</value>
+  </data>
+  <data name="BLM" xml:space="preserve">
+    <value>Saint Barthelemy</value>
+  </data>
+  <data name="BLR" xml:space="preserve">
+    <value>Belarus</value>
+  </data>
+  <data name="BLZ" xml:space="preserve">
+    <value>Belize</value>
+  </data>
+  <data name="BMU" xml:space="preserve">
+    <value>Bermuda</value>
+  </data>
+  <data name="BOL" xml:space="preserve">
+    <value>Bolivia</value>
+  </data>
+  <data name="BRA" xml:space="preserve">
+    <value>Brazil</value>
+  </data>
+  <data name="BRB" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="BRN" xml:space="preserve">
+    <value>Brunei Darussalam</value>
+  </data>
+  <data name="BTN" xml:space="preserve">
+    <value>Bhutan</value>
+  </data>
+  <data name="BVT" xml:space="preserve">
+    <value>Bouvet Island</value>
+  </data>
+  <data name="BWA" xml:space="preserve">
+    <value>Botswana</value>
+  </data>
+  <data name="CAF" xml:space="preserve">
+    <value>Central African Republic</value>
+  </data>
+  <data name="CAN" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="CCK" xml:space="preserve">
+    <value>Cocos Island</value>
+  </data>
+  <data name="CHE" xml:space="preserve">
+    <value>Switzerland</value>
+  </data>
+  <data name="CHL" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="CHN" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="CIV" xml:space="preserve">
+    <value>Cote D&apos;Ivoire</value>
+  </data>
+  <data name="CMR" xml:space="preserve">
+    <value>Cameroon</value>
+  </data>
+  <data name="COD" xml:space="preserve">
+    <value>Congo, The Democratic Republic</value>
+  </data>
+  <data name="COG" xml:space="preserve">
+    <value>Congo</value>
+  </data>
+  <data name="COK" xml:space="preserve">
+    <value>Cook Islands</value>
+  </data>
+  <data name="COL" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="COM" xml:space="preserve">
+    <value>Comoros</value>
+  </data>
+  <data name="CPV" xml:space="preserve">
+    <value>Cape Verde</value>
+  </data>
+  <data name="CRI" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="CUB" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="CUW" xml:space="preserve">
+    <value>Curacao</value>
+  </data>
+  <data name="CXR" xml:space="preserve">
+    <value>Christmas Islands</value>
+  </data>
+  <data name="CYM" xml:space="preserve">
+    <value>Cayman Islands</value>
+  </data>
+  <data name="CYP" xml:space="preserve">
+    <value>Cyprus</value>
+  </data>
+  <data name="CZE" xml:space="preserve">
+    <value>Czech Republic</value>
+  </data>
+  <data name="DEU" xml:space="preserve">
+    <value>Germany</value>
+  </data>
+  <data name="DJI" xml:space="preserve">
+    <value>Djibouti</value>
+  </data>
+  <data name="DMA" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="DNK" xml:space="preserve">
+    <value>Denmark</value>
+  </data>
+  <data name="DOM" xml:space="preserve">
+    <value>Dominican Republic</value>
+  </data>
+  <data name="DZA" xml:space="preserve">
+    <value>Algeria</value>
+  </data>
+  <data name="ECU" xml:space="preserve">
+    <value>Ecuador</value>
+  </data>
+  <data name="EGY" xml:space="preserve">
+    <value>Egypt</value>
+  </data>
+  <data name="ERI" xml:space="preserve">
+    <value>Eritrea</value>
+  </data>
+  <data name="ESH" xml:space="preserve">
+    <value>Western Sahara</value>
+  </data>
+  <data name="ESP" xml:space="preserve">
+    <value>Spain</value>
+  </data>
+  <data name="EST" xml:space="preserve">
+    <value>Estonia</value>
+  </data>
+  <data name="ETH" xml:space="preserve">
+    <value>Ethiopia</value>
+  </data>
+  <data name="FIN" xml:space="preserve">
+    <value>Finland</value>
+  </data>
+  <data name="FJI" xml:space="preserve">
+    <value>Fiji</value>
+  </data>
+  <data name="FLK" xml:space="preserve">
+    <value>Falkland Islands (Malvinas)</value>
+  </data>
+  <data name="FRA" xml:space="preserve">
+    <value>France</value>
+  </data>
+  <data name="FRO" xml:space="preserve">
+    <value>Faeroe Islands</value>
+  </data>
+  <data name="FSM" xml:space="preserve">
+    <value>Micronesia Federated States Of</value>
+  </data>
+  <data name="GAB" xml:space="preserve">
+    <value>Gabon</value>
+  </data>
+  <data name="GBR" xml:space="preserve">
+    <value>United Kingdom</value>
+  </data>
+  <data name="GEO" xml:space="preserve">
+    <value>Georgia</value>
+  </data>
+  <data name="GGY" xml:space="preserve">
+    <value>Guernsey</value>
+  </data>
+  <data name="GHA" xml:space="preserve">
+    <value>Ghana</value>
+  </data>
+  <data name="GIB" xml:space="preserve">
+    <value>Gibraltar</value>
+  </data>
+  <data name="GIN" xml:space="preserve">
+    <value>Guinea</value>
+  </data>
+  <data name="GLP" xml:space="preserve">
+    <value>Guadeloupe</value>
+  </data>
+  <data name="GMB" xml:space="preserve">
+    <value>Gambia</value>
+  </data>
+  <data name="GNB" xml:space="preserve">
+    <value>Guinea-Bissau</value>
+  </data>
+  <data name="GNQ" xml:space="preserve">
+    <value>Equatorial Guinea</value>
+  </data>
+  <data name="GRC" xml:space="preserve">
+    <value>Greece</value>
+  </data>
+  <data name="GRD" xml:space="preserve">
+    <value>Grenada</value>
+  </data>
+  <data name="GRL" xml:space="preserve">
+    <value>Greenland</value>
+  </data>
+  <data name="GTM" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="GUF" xml:space="preserve">
+    <value>French Guiana</value>
+  </data>
+  <data name="GUM" xml:space="preserve">
+    <value>Guam</value>
+  </data>
+  <data name="GUY" xml:space="preserve">
+    <value>Guyana</value>
+  </data>
+  <data name="HKG" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="HMD" xml:space="preserve">
+    <value>Heard And Mcdonald Islands</value>
+  </data>
+  <data name="HND" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="HRV" xml:space="preserve">
+    <value>Croatia</value>
+  </data>
+  <data name="HTI" xml:space="preserve">
+    <value>Haiti</value>
+  </data>
+  <data name="HUN" xml:space="preserve">
+    <value>Hungary</value>
+  </data>
+  <data name="IDN" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="IMN" xml:space="preserve">
+    <value>Isle Of Man</value>
+  </data>
+  <data name="IND" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="IOT" xml:space="preserve">
+    <value>British Indian Ocean Territory</value>
+  </data>
+  <data name="IRL" xml:space="preserve">
+    <value>Ireland</value>
+  </data>
+  <data name="IRN" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="IRQ" xml:space="preserve">
+    <value>Iraq</value>
+  </data>
+  <data name="ISL" xml:space="preserve">
+    <value>Iceland</value>
+  </data>
+  <data name="ISR" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="ITA" xml:space="preserve">
+    <value>Italy</value>
+  </data>
+  <data name="JAM" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="JEY" xml:space="preserve">
+    <value>Jersey (Channel Islands)</value>
+  </data>
+  <data name="JOR" xml:space="preserve">
+    <value>Jordan</value>
+  </data>
+  <data name="JPN" xml:space="preserve">
+    <value>Japan</value>
+  </data>
+  <data name="KAZ" xml:space="preserve">
+    <value>Kazakhstan</value>
+  </data>
+  <data name="KEN" xml:space="preserve">
+    <value>Kenya</value>
+  </data>
+  <data name="KGZ" xml:space="preserve">
+    <value>Kyrgyzstan</value>
+  </data>
+  <data name="KHM" xml:space="preserve">
+    <value>Cambodia</value>
+  </data>
+  <data name="KIR" xml:space="preserve">
+    <value>Kiribati</value>
+  </data>
+  <data name="KNA" xml:space="preserve">
+    <value>ST.Kitts And Nevis</value>
+  </data>
+  <data name="KOR" xml:space="preserve">
+    <value>The Republic of Korea</value>
+  </data>
+  <data name="KWT" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="LAO" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="LBN" xml:space="preserve">
+    <value>Lebanon</value>
+  </data>
+  <data name="LBR" xml:space="preserve">
+    <value>Liberia</value>
+  </data>
+  <data name="LBY" xml:space="preserve">
+    <value>Libya</value>
+  </data>
+  <data name="LCA" xml:space="preserve">
+    <value>Saint Lucia</value>
+  </data>
+  <data name="LIE" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="LKA" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="LSO" xml:space="preserve">
+    <value>Lesotho</value>
+  </data>
+  <data name="LTU" xml:space="preserve">
+    <value>Lithuania</value>
+  </data>
+  <data name="LUX" xml:space="preserve">
+    <value>Luxembourg</value>
+  </data>
+  <data name="LVA" xml:space="preserve">
+    <value>Latvia</value>
+  </data>
+  <data name="MAC" xml:space="preserve">
+    <value>Macao</value>
+  </data>
+  <data name="MAF" xml:space="preserve">
+    <value>Saint Martin (French Part)</value>
+  </data>
+  <data name="MAR" xml:space="preserve">
+    <value>Morocco</value>
+  </data>
+  <data name="MCO" xml:space="preserve">
+    <value>Monaco</value>
+  </data>
+  <data name="MDA" xml:space="preserve">
+    <value>Moldova</value>
+  </data>
+  <data name="MDG" xml:space="preserve">
+    <value>Madagascar</value>
+  </data>
+  <data name="MDV" xml:space="preserve">
+    <value>Maldives</value>
+  </data>
+  <data name="MEX" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="MHL" xml:space="preserve">
+    <value>Marshall Islands</value>
+  </data>
+  <data name="MKD" xml:space="preserve">
+    <value>North Macedonia</value>
+  </data>
+  <data name="MLI" xml:space="preserve">
+    <value>Mali</value>
+  </data>
+  <data name="MLT" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="MMR" xml:space="preserve">
+    <value>Myanmar</value>
+  </data>
+  <data name="MNE" xml:space="preserve">
+    <value>Montenegro</value>
+  </data>
+  <data name="MNG" xml:space="preserve">
+    <value>Mongolia</value>
+  </data>
+  <data name="MNP" xml:space="preserve">
+    <value>Northern Mariana Islands</value>
+  </data>
+  <data name="MOZ" xml:space="preserve">
+    <value>Mozambique</value>
+  </data>
+  <data name="MRT" xml:space="preserve">
+    <value>Mauritania</value>
+  </data>
+  <data name="MSR" xml:space="preserve">
+    <value>Montserrat</value>
+  </data>
+  <data name="MTQ" xml:space="preserve">
+    <value>Martinique</value>
+  </data>
+  <data name="MUS" xml:space="preserve">
+    <value>Mauritius</value>
+  </data>
+  <data name="MWI" xml:space="preserve">
+    <value>Malawi</value>
+  </data>
+  <data name="MYS" xml:space="preserve">
+    <value>Malaysia</value>
+  </data>
+  <data name="MYT" xml:space="preserve">
+    <value>Mayotte</value>
+  </data>
+  <data name="NAM" xml:space="preserve">
+    <value>Namibia</value>
+  </data>
+  <data name="NCL" xml:space="preserve">
+    <value>New Caledonia</value>
+  </data>
+  <data name="NER" xml:space="preserve">
+    <value>Niger</value>
+  </data>
+  <data name="NFK" xml:space="preserve">
+    <value>Norfolk Island</value>
+  </data>
+  <data name="NGA" xml:space="preserve">
+    <value>Nigeria</value>
+  </data>
+  <data name="NIC" xml:space="preserve">
+    <value>Nicaragua</value>
+  </data>
+  <data name="NIU" xml:space="preserve">
+    <value>Niue</value>
+  </data>
+  <data name="NLD" xml:space="preserve">
+    <value>Netherlands</value>
+  </data>
+  <data name="NOR" xml:space="preserve">
+    <value>Norway</value>
+  </data>
+  <data name="NPL" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="NRU" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="NZL" xml:space="preserve">
+    <value>New Zealand</value>
+  </data>
+  <data name="OMN" xml:space="preserve">
+    <value>Oman</value>
+  </data>
+  <data name="PAK" xml:space="preserve">
+    <value>Pakistan</value>
+  </data>
+  <data name="PAN" xml:space="preserve">
+    <value>Panama</value>
+  </data>
+  <data name="PCN" xml:space="preserve">
+    <value>Pitcairn</value>
+  </data>
+  <data name="PER" xml:space="preserve">
+    <value>Peru</value>
+  </data>
+  <data name="PHL" xml:space="preserve">
+    <value>Philippines</value>
+  </data>
+  <data name="PLW" xml:space="preserve">
+    <value>Palau</value>
+  </data>
+  <data name="PNG" xml:space="preserve">
+    <value>Papua New Guinea</value>
+  </data>
+  <data name="POL" xml:space="preserve">
+    <value>Poland</value>
+  </data>
+  <data name="PRI" xml:space="preserve">
+    <value>Puerto Rico</value>
+  </data>
+  <data name="PRK" xml:space="preserve">
+    <value>North Korea</value>
+  </data>
+  <data name="PRT" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PRY" xml:space="preserve">
+    <value>Paraguay</value>
+  </data>
+  <data name="PSE" xml:space="preserve">
+    <value>Palestinian Territory</value>
+  </data>
+  <data name="PYF" xml:space="preserve">
+    <value>French Polynesia</value>
+  </data>
+  <data name="QAT" xml:space="preserve">
+    <value>Qatar</value>
+  </data>
+  <data name="REU" xml:space="preserve">
+    <value>Reunion</value>
+  </data>
+  <data name="ROU" xml:space="preserve">
+    <value>Romania</value>
+  </data>
+  <data name="RUS" xml:space="preserve">
+    <value>Russia</value>
+  </data>
+  <data name="RWA" xml:space="preserve">
+    <value>Rwanda</value>
+  </data>
+  <data name="SAU" xml:space="preserve">
+    <value>Saudi Arabia</value>
+  </data>
+  <data name="SDN" xml:space="preserve">
+    <value>Sudan</value>
+  </data>
+  <data name="SEN" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="SGP" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="SGS" xml:space="preserve">
+    <value>South Georgia</value>
+  </data>
+  <data name="SHN" xml:space="preserve">
+    <value>St Helena</value>
+  </data>
+  <data name="SJM" xml:space="preserve">
+    <value>Svalbard</value>
+  </data>
+  <data name="SLB" xml:space="preserve">
+    <value>Solomon Islands</value>
+  </data>
+  <data name="SLE" xml:space="preserve">
+    <value>Sierra Leone</value>
+  </data>
+  <data name="SLV" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="SMR" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="SOM" xml:space="preserve">
+    <value>Somalia</value>
+  </data>
+  <data name="SPM" xml:space="preserve">
+    <value>St Pierre and Miquelon</value>
+  </data>
+  <data name="SRB" xml:space="preserve">
+    <value>Serbia</value>
+  </data>
+  <data name="SSD" xml:space="preserve">
+    <value>South Sudan</value>
+  </data>
+  <data name="STP" xml:space="preserve">
+    <value>Sao Tome And Principe</value>
+  </data>
+  <data name="SUR" xml:space="preserve">
+    <value>Suriname</value>
+  </data>
+  <data name="SVK" xml:space="preserve">
+    <value>Slovakia</value>
+  </data>
+  <data name="SVN" xml:space="preserve">
+    <value>Slovenia</value>
+  </data>
+  <data name="SWE" xml:space="preserve">
+    <value>Sweden</value>
+  </data>
+  <data name="SWZ" xml:space="preserve">
+    <value>Eswatini</value>
+  </data>
+  <data name="SXM" xml:space="preserve">
+    <value>Sint Maarten</value>
+  </data>
+  <data name="SYC" xml:space="preserve">
+    <value>Seychelles</value>
+  </data>
+  <data name="SYR" xml:space="preserve">
+    <value>Syria</value>
+  </data>
+  <data name="TCA" xml:space="preserve">
+    <value>Turks And Caicos Islands</value>
+  </data>
+  <data name="TCD" xml:space="preserve">
+    <value>Chad</value>
+  </data>
+  <data name="TGO" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="THA" xml:space="preserve">
+    <value>Thailand</value>
+  </data>
+  <data name="TJK" xml:space="preserve">
+    <value>Tajikistan</value>
+  </data>
+  <data name="TKL" xml:space="preserve">
+    <value>Tokelau</value>
+  </data>
+  <data name="TKM" xml:space="preserve">
+    <value>Turkmenistan</value>
+  </data>
+  <data name="TLS" xml:space="preserve">
+    <value>Timor-Leste</value>
+  </data>
+  <data name="TON" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="TTO" xml:space="preserve">
+    <value>Trinidad And Tobago</value>
+  </data>
+  <data name="TUN" xml:space="preserve">
+    <value>Tunisia</value>
+  </data>
+  <data name="TUR" xml:space="preserve">
+    <value>Türkiye</value>
+  </data>
+  <data name="TUV" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="TWN" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="TZA" xml:space="preserve">
+    <value>Tanzania</value>
+  </data>
+  <data name="UGA" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="UKR" xml:space="preserve">
+    <value>Ukraine</value>
+  </data>
+  <data name="UMI" xml:space="preserve">
+    <value>US Minor Outlying Islands</value>
+  </data>
+  <data name="URY" xml:space="preserve">
+    <value>Uruguay</value>
+  </data>
+  <data name="USA" xml:space="preserve">
+    <value>United States</value>
+  </data>
+  <data name="UZB" xml:space="preserve">
+    <value>Uzbekistan</value>
+  </data>
+  <data name="VAT" xml:space="preserve">
+    <value>Vatican City</value>
+  </data>
+  <data name="VCT" xml:space="preserve">
+    <value>Saint Vincent</value>
+  </data>
+  <data name="VEN" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="VGB" xml:space="preserve">
+    <value>Virgin Islands (British)</value>
+  </data>
+  <data name="VIR" xml:space="preserve">
+    <value>Virgin Islands (US)</value>
+  </data>
+  <data name="VNM" xml:space="preserve">
+    <value>Vietnam</value>
+  </data>
+  <data name="VUT" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="WLF" xml:space="preserve">
+    <value>Wallis And Futuna Islands</value>
+  </data>
+  <data name="WSM" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="YEM" xml:space="preserve">
+    <value>Yemen</value>
+  </data>
+  <data name="ZAF" xml:space="preserve">
+    <value>South Africa</value>
+  </data>
+  <data name="ZMB" xml:space="preserve">
+    <value>Zambia</value>
+  </data>
+  <data name="ZWE" xml:space="preserve">
+    <value>Zimbabwe</value>
+  </data>
+</root>

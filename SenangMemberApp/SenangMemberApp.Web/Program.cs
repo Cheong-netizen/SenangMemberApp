@@ -9,8 +9,29 @@ using SenangMemberApp.Web.Components;
 using SenangMemberApp.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var verificationSettingsPath = Environment.GetEnvironmentVariable("SENANGMEMBER_PROTECTED_SETTINGS_PATH");
+if (!string.IsNullOrWhiteSpace(verificationSettingsPath))
+{
+    builder.Configuration.AddJsonFile(verificationSettingsPath, optional: false, reloadOnChange: false);
+    builder.Configuration.AddEnvironmentVariables();
+}
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = 429;
+    options.AddPolicy("member-verification", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0
+            }));
+});
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -55,7 +76,7 @@ builder.Services.AddScoped<IUrlLauncher, WebUrlLauncher>();
 builder.Services.AddScoped<IAppVersionService>(sp =>
 {
     var httpClient = sp.GetRequiredService<HttpClient>();
-    var version = builder.Configuration["AppVersion"] ?? "1.0";
+    var version = builder.Configuration["AppVersion"] ?? "1.1";
     return new AppVersionService(httpClient, "Web", version);
 });
 builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthenticationStateProvider>();
@@ -92,6 +113,21 @@ builder.Services.AddScoped(sp =>
     };
     return new System.Net.Http.HttpClient(handler);
 });
+
+// Dedicated WAHA client: do not reuse the business API client's headers or TLS handler.
+builder.Services.AddSingleton(new WahaOptions
+{
+    BaseUrl = builder.Configuration["Waha:BaseUrl"] ?? "http://127.0.0.1:3000",
+    ApiKey = builder.Configuration["Waha:ApiKey"] ?? string.Empty,
+    SessionName = builder.Configuration["Waha:SessionName"] ?? "waha-56h4txkr1i-wa1"
+});
+builder.Services.AddHttpClient<IWahaVerificationSender, WahaVerificationSender>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(20);
+});
+
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IMemberVerificationService, MemberVerificationService>();
 
 //get base url to be reused in the API client
 var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
@@ -138,9 +174,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
 
+app.UseRateLimiter();
 app.UseAntiforgery();
+app.MapMemberVerification();
 
 app.MapStaticAssets();
 

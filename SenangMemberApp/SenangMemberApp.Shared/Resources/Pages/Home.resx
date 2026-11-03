@@ -219,4 +219,7 @@
   <data name="Review" xml:space="preserve">
     <value>Review</value>
   </data>
+  <data name="AppThemeColour" xml:space="preserve">
+    <value>App Theme Colour</value>
+  </data>
 </root>

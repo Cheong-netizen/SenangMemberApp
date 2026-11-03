@@ -313,3 +313,151 @@
         padding: 0.5rem 0.75rem 0.25rem;
     }
 }
+
+/* Country selection prompt */
+.country-select-prompt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.country-select-title {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.country-select-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.country-select-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    text-align: left;
+}
+
+    .country-select-btn:hover {
+        border-color: var(--color-primary, #B04E64);
+        background: var(--color-secondary, #F9EEF1);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .country-select-btn:active {
+        transform: scale(0.98);
+    }
+
+.country-flag {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.country-name {
+    flex: 1;
+}
+
+.country-code {
+    font-weight: 700;
+    color: var(--color-primary, #B04E64);
+    font-size: 0.95rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 380px) {
+    .country-select-btn {
+        padding: 0.85rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .country-flag {
+        font-size: 1.3rem;
+    }
+}
+
+/* Country search & dropdown improvements */
+.country-search-box {
+    padding: 8px;
+}
+
+.country-search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+    .country-search-input:focus {
+        border-color: var(--color-primary, #B04E64);
+    }
+
+.country-dropdown {
+    min-width: 260px;
+    max-height: 320px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.country-dropdown-list {
+    overflow-y: auto;
+    max-height: 260px;
+}
+
+.numpad-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.country-flag-sm {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.country-name-sm {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.country-code-sm {
+    font-weight: 700;
+    color: var(--color-primary, #B04E64);
+    font-size: 0.85rem;
+}
+
+/* Scrollbar styling */
+.country-select-list::-webkit-scrollbar,
+.country-dropdown-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.country-select-list::-webkit-scrollbar-thumb,
+.country-dropdown-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
