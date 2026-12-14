@@ -64,30 +64,72 @@ namespace SenangMemberApp
             builder.Services.AddScoped<IOutletRepository, OutletRepository>();
             builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 
-            // Plain HttpClient used by Chat.razor for the chatbot API at https://60.49.248.21:43250.
-            // That endpoint serves a certificate a raw IP can't validate, so trust the same
-            // specific hosts SenangMemberApp.Web does. SocketsHttpHandler (managed) is used
-            // because iOS's native handler doesn't support a validation callback.
-            builder.Services.AddScoped(sp =>
+            // Apply the shared SSL handler (bundled Sectigo R46 trust for Android 13) to all
+            // IHttpClientFactory clients (AuthAC, CompanyAC, etc.). Clients that set their own
+            // primary handler, like the member verification client below, keep theirs.
+            builder.Services.ConfigureHttpClientDefaults(clientBuilder =>
+                clientBuilder.ConfigurePrimaryHttpMessageHandler(ApiHttpHandlerFactory.Create));
+
+            // Plain HttpClient used by Chat.razor and AppVersionService
+            builder.Services.AddScoped(sp => new HttpClient(ApiHttpHandlerFactory.Create()));
+
+            // Only a public backend URL and a public development certificate pin are embedded.
+            var verificationBaseUrl = builder.Configuration["MemberVerification:BaseUrl"];
+            var verificationCertificatePin = builder.Configuration["MemberVerification:CertificateSha256"];
+#if DEBUG
+            verificationCertificatePin ??= builder.Configuration["MemberVerification:DebugCertificateSha256"];
+#endif
+            using (var stream = typeof(MauiProgram).Assembly.GetManifestResourceStream("SenangMemberApp.member-verification.json"))
             {
-                var handler = new SocketsHttpHandler
+                if (stream is not null)
                 {
-                    SslOptions = new System.Net.Security.SslClientAuthenticationOptions
-                    {
-                        RemoteCertificateValidationCallback = (sender, cert, chain, errors) =>
-                        {
-                            if (errors == System.Net.Security.SslPolicyErrors.None) return true;
-                            var host = (sender as System.Net.Security.SslStream)?.TargetHostName ?? "";
-                            return host == "localhost"
-                                || host == "127.0.0.1"
-                                || host == "60.49.248.21"
-                                || host.StartsWith("192.168.")
-                                || host.StartsWith("10.");
-                        }
-                    }
-                };
-                return new HttpClient(handler);
+                    using var config = System.Text.Json.JsonDocument.Parse(stream);
+                    if (string.IsNullOrWhiteSpace(verificationBaseUrl))
+                        verificationBaseUrl = config.RootElement.GetProperty("BaseUrl").GetString();
+                    if (string.IsNullOrWhiteSpace(verificationCertificatePin) &&
+                        config.RootElement.TryGetProperty("CertificateSha256", out var configuredPin))
+                        verificationCertificatePin = configuredPin.GetString();
+#if DEBUG
+                    if (string.IsNullOrWhiteSpace(verificationCertificatePin) &&
+                        config.RootElement.TryGetProperty("DebugCertificateSha256", out var legacyPin))
+                        verificationCertificatePin = legacyPin.GetString();
+#endif
+                }
+            }
+#if DEBUG
+            if (string.IsNullOrWhiteSpace(verificationBaseUrl))
+            {
+#if ANDROID
+                verificationBaseUrl = "http://10.0.2.2:5012/";
+#else
+                verificationBaseUrl = "http://localhost:5012/";
+#endif
+            }
+#endif
+            var verificationClient = builder.Services.AddHttpClient<IMemberVerificationService, MemberVerificationApiClient>(client =>
+            {
+                if (Uri.TryCreate(verificationBaseUrl, UriKind.Absolute, out var backend) && MemberVerificationBackendAddress.IsAllowed(backend))
+                    client.BaseAddress = new Uri(backend.AbsoluteUri.TrimEnd('/') + "/");
+                client.Timeout = TimeSpan.FromSeconds(30);
             });
+            // Explicit trust for this backend certificate, including Release builds.
+            // The policy scopes the pin to its HTTPS authority and rejects expired certificates.
+            if (Uri.TryCreate(verificationBaseUrl, UriKind.Absolute, out var pinnedBackend) &&
+                pinnedBackend.Scheme == Uri.UriSchemeHttps && !string.IsNullOrWhiteSpace(verificationCertificatePin))
+            {
+#if IOS
+                // Keep iOS on a managed transport with the same authority-scoped certificate policy.
+                verificationClient.ConfigurePrimaryHttpMessageHandler(() =>
+                    new MemberVerificationPinnedHandler(pinnedBackend, verificationCertificatePin));
+#else
+                verificationClient.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+                {
+                    ServerCertificateCustomValidationCallback = (request, certificate, chain, errors) =>
+                        MemberVerificationCertificatePolicy.IsTrusted(request.RequestUri, pinnedBackend,
+                            certificate, errors, verificationCertificatePin)
+                });
+#endif
+            }
 
             //get base url to be reused in the API client
             var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]

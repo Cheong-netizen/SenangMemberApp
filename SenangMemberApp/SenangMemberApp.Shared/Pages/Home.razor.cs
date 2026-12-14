@@ -480,5 +480,40 @@ namespace SenangMemberApp.Shared.Pages
         {
             StateHasChanged();
         }
+
+        private string GetDisplayShopName(int maxWords = 3, int maxChars = 18)
+        {
+            var rawName = GetFullShopName();
+            return LimitWords(rawName, maxWords, maxChars);
+        }
+
+        private string GetFullShopName()
+        {
+            return string.IsNullOrEmpty(currentShopId) || currentShopId == "0" || currentShopName == "Select Shop" || currentShopName == "All Shops"
+                ? (Loc["SelectAShop"]?.Value ?? "Select Shop")
+                : currentShopName;
+        }
+
+        private static string LimitWords(string text, int maxWords = 3, int maxChars = 18)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return string.Empty;
+
+            var words = text.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (words.Length > maxWords)
+            {
+                var truncated = string.Join(" ", words.Take(maxWords));
+                return truncated.Length > maxChars
+                    ? truncated.Substring(0, maxChars).TrimEnd() + "..."
+                    : truncated + "...";
+            }
+
+            if (text.Length > maxChars)
+            {
+                return text.Substring(0, maxChars).TrimEnd() + "...";
+            }
+
+            return text;
+        }
     }
 }

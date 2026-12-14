@@ -219,4 +219,7 @@
   <data name="Review" xml:space="preserve">
     <value>Ulasan</value>
   </data>
+  <data name="AppThemeColour" xml:space="preserve">
+    <value>Warna Tema Aplikasi</value>
+  </data>
 </root>

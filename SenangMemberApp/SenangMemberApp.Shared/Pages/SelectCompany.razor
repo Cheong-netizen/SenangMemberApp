@@ -38,7 +38,7 @@
                 @foreach (var company in filteredCompanies)
                 {
                     <div @onclick="() => selectCompany(company.CompanyCode, company.ShopName)" class="company-card">
-                        <img class="company-logo" src="@(string.IsNullOrWhiteSpace(company.LogoPath) ? "_content/SenangMemberApp.Shared/Images/store_placeholder.png" : company.LogoPath)" alt="@company.ShopName" />
+                        <img class="company-logo" src="@(string.IsNullOrWhiteSpace(company.LogoPath) ? "_content/SenangMemberApp.Shared/Images/store_placeholder.png" : company.LogoPath)" onerror="this.onerror=null;this.src='_content/SenangMemberApp.Shared/Images/store_placeholder.png';" alt="@company.ShopName" />
                         <div class="company-info">
                             <span class="company-name">@company.ShopName</span>
                             <span class="company-code">@company.CompanyCode</span>

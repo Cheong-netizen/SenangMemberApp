@@ -6,8 +6,10 @@ namespace SenangMemberApp.Shared.Services.IService
     {
         public string ios_latest_version { get; set; } = string.Empty;
         public string android_latest_version { get; set; } = string.Empty;
+        public string web_latest_version { get; set; } = string.Empty;
         public string android_update_url { get; set; } = string.Empty;
         public string ios_update_url { get; set; } = string.Empty;
+        public string web_update_url { get; set; } = string.Empty;
     }
 
     public interface IAppVersionService

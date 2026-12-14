@@ -1,5 +1,7 @@
+@using SenangMemberApp.Shared.Services
 @using SenangMemberApp.Shared.Services.IService
 @inject IThemeService ThemeService
+@inject LanguageService LangSvc
 
 @if (IsVisible)
 {
@@ -8,8 +10,8 @@
             <div class="modal-icon">
                 <i class="fa-solid fa-palette"></i>
             </div>
-            <h3 class="modal-title">App Theme Colour</h3>
-            <p class="modal-message">Choose your preferred color theme</p>
+            <h3 class="modal-title">@LangSvc.GetText("AppThemeColour")</h3>
+            <p class="modal-message">@LangSvc.GetText("ThemeColorMessage")</p>
 
             <div class="color-options-grid">
                 @foreach (var theme in ThemeService.AvailableThemes)
@@ -18,7 +20,7 @@
                     <button type="button"
                             class="color-option-btn @(isSelected ? "active" : "")"
                             style="background-color: @theme.Color;"
-                            title="@theme.Name"
+                            title="@GetThemeDisplayName(theme.Name)"
                             @onclick="() => SelectColor(theme.Color)">
                         @if (isSelected)
                         {
@@ -29,7 +31,7 @@
             </div>
 
             <div class="modal-actions mt-4">
-                <button type="button" class="btn-cancel" @onclick="Close">Close</button>
+                <button type="button" class="btn-cancel" @onclick="Close">@LangSvc.GetText("Close")</button>
             </div>
         </div>
     </div>
@@ -47,6 +49,20 @@
 
     [Parameter]
     public EventCallback<string> OnColorSelected { get; set; }
+
+    private string GetThemeDisplayName(string themeName)
+    {
+        if (string.IsNullOrWhiteSpace(themeName))
+            return string.Empty;
+
+        var localized = LangSvc.GetText($"ThemeColor{themeName}");
+        if (!string.IsNullOrWhiteSpace(localized) && !localized.Equals($"ThemeColor{themeName}", StringComparison.OrdinalIgnoreCase))
+        {
+            return localized;
+        }
+
+        return LangSvc.GetText(themeName);
+    }
 
     private async Task SelectColor(string color)
     {

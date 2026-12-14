@@ -59,7 +59,7 @@
         @if (appointmentState.selectedOutlet != null)
         {
             <div class="store-info-wrapper">
-                <img class="store-image" src="@(string.IsNullOrWhiteSpace(appointmentState.selectedOutlet.imagePath) ? "_content/SenangMemberApp.Shared/Images/store_placeholder.png" : appointmentState.selectedOutlet.imagePath)" alt="Store Image">
+                <img class="store-image" src="@(string.IsNullOrWhiteSpace(appointmentState.selectedOutlet.imagePath) ? "_content/SenangMemberApp.Shared/Images/store_placeholder.png" : appointmentState.selectedOutlet.imagePath)" onerror="this.onerror=null;this.src='_content/SenangMemberApp.Shared/Images/store_placeholder.png';" alt="Store Image">
                 <div class="store-info">
                     <span class="normal-text">@(appointmentState.selectedOutlet.companyName ?? "")</span>
                     <span class="subtitle-text">@(appointmentState.selectedOutlet.branch ?? "")</span>
@@ -106,7 +106,7 @@
             <div class="staff">
                 <span class="header-text"><i class="fa-regular fa-user icon"></i> @Loc["Staff"]</span>
                 <div class="staff-info-wrapper">
-                    <img class="staff-image" src="_content/SenangMemberApp.Shared/Images/store_placeholder.png" alt="Staff Image">
+                    <img class="staff-image" src="_content/SenangMemberApp.Shared/Images/store_placeholder.png" onerror="this.onerror=null;this.src='_content/SenangMemberApp.Shared/Images/store_placeholder.png';" alt="Staff Image">
                     <div class="staff-info">
                         <span class="normal-text">@appointmentState.selectedStaffName</span>
                     </div>

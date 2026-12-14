@@ -16,7 +16,7 @@
 
 .top-company-selector {
     display: inline-flex;
-    width: 100px;
+    width: 120px;
     align-items: center;
     gap: 6px;
     background-color: var(--color-primary);
@@ -38,6 +38,17 @@
 
 .top-company-selector .back-icon {
     font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.top-company-selector .company-name-top {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
+    flex: 1;
+    min-width: 0;
 }
 
 .top-company-selector .caret-icon {
