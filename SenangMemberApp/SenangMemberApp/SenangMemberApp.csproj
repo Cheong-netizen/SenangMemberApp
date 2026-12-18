@@ -27,7 +27,7 @@
 
     <!-- Versions -->
     <ApplicationDisplayVersion>1.8</ApplicationDisplayVersion>
-    <ApplicationVersion>6</ApplicationVersion>
+    <ApplicationVersion>9</ApplicationVersion>
     <!-- Mobile SDKs derive Version from ApplicationDisplayVersion.
          Use the same value for the outer build and Windows so NuGet sees one PackageVersion. -->
     <Version>$(ApplicationDisplayVersion)</Version>
